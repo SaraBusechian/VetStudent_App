@@ -1,0 +1,34 @@
+name: Flutter Web Deploy
+
+on:
+push:
+branches:
+  - main
+
+jobs:
+build_and_deploy:
+runs-on: ubuntu-latest
+permissions:
+contents: write
+
+steps:
+  - name: Scarica il codice
+    uses: actions/checkout@v4
+
+  - name: Imposta Flutter
+    uses: subosito/flutter-action@v2
+    with:
+      channel: 'stable'
+
+  - name: Installa dipendenze
+    run: flutter pub get
+
+  - name: Compila App Web
+    # Usa il nome corretto del tuo repository come base href
+    run: flutter build web --release --base-href="/VetStudent_App/"
+
+  - name: Pubblica su GitHub Pages
+    uses: peaceiris/actions-gh-pages@v4
+    with:
+      github_token: ${{ secrets.GITHUB_TOKEN }}
+      publish_dir: ./build/web
