@@ -7,6 +7,7 @@ import 'pages/generate_qr_page.dart';
 import 'pages/review_logbook_page.dart';
 import 'pages/student_caselog_page.dart';
 import 'pages/student_logbook_page.dart';
+import 'pages/tirocinio_diary_page.dart';
 import 'pages/login_page.dart';
 import 'pages/resources_pages.dart';
 import 'pages/simulation_list_page.dart';
@@ -264,6 +265,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       MenuItem('Scanner QR', Icons.qr_code_scanner, const QrScannerPage(mode: QrScannerMode.presenze)),
       MenuItem('Casi Clinici (Caselog)', FontAwesomeIcons.stethoscope, StudentCaselogWeb(annoDiCorso: widget.annoDiCorso)),
       MenuItem('Logbook Competenze', Icons.menu_book, const StudentLogbookWeb()),
+      MenuItem('Diario Tirocinio', FontAwesomeIcons.bookOpenReader, const TirocinioDiaryPage()),
       MenuItem('Bacheca Tesi', FontAwesomeIcons.graduationCap, const TesiListPage()),
       MenuItem('Risorse & Biblioteca', Icons.library_books, const ResourcesPage()),
       MenuItem('Uscite & Attività', Icons.calendar_month, const UsciteListPage()),
